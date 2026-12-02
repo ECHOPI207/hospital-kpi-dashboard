@@ -1,0 +1,11 @@
+payer_name,payer_type,encounters,claim_cost,payer_coverage,share_of_encounters,coverage_rate
+NO_INSURANCE,Uninsured,5523,712368.95,0.0,0.1868,0.0
+Medicare,Public,4893,631928.21,405984.33,0.1655,0.6425
+Medicaid,Public,4805,619322.05,378334.61,0.1625,0.6109
+Blue Cross Blue Shield,Private,3694,476135.31,272803.27,0.125,0.573
+UnitedHealthcare,Private,2556,328066.16,219098.4,0.0865,0.6678
+Humana,Private,2406,306883.71,191606.36,0.0814,0.6244
+Cigna Health,Private,2068,266999.54,190018.66,0.07,0.7117
+Aetna,Private,2028,261884.81,188812.73,0.0686,0.721
+Anthem,Private,1074,138717.84,128643.36,0.0363,0.9274
+Dual Eligible,Public,514,66388.24,23297.12,0.0174,0.3509

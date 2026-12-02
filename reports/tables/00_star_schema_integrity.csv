@@ -1,0 +1,11 @@
+check,value
+fact rows,29561.0
+duplicate encounter_id,0.0
+orphan patient_id,0.0
+orphan payer_id,0.0
+orphan organization_id,0.0
+orphan date_key,0.0
+stop before start,0.0
+inpatient stays > 30 days (excluded from ALOS),1.0
+distinct total_claim_cost values,2.0
+share of encounters with cost = 129.16,0.9938

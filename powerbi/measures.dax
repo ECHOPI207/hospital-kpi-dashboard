@@ -1,0 +1,109 @@
+// =====================================================================
+// Hospital Operations KPI Dashboard: DAX measures
+// Data: Synthea(TM) synthetic sample (April 2020). SYNTHETIC DATA.
+// Each measure mirrors a function in src/kpis.py; see KPI_DEFINITIONS.md.
+// Create them in a dedicated empty table named _Measures (Enter data -> OK).
+// NOTE: written for Power BI Desktop but NOT executed by the author
+// (Power BI was unavailable); values were cross-checked against Python only.
+// =====================================================================
+
+// ---------- Volume -----------------------------------------------------
+Encounters =
+COUNTROWS ( fact_encounters )
+
+Active Patients =
+DISTINCTCOUNT ( fact_encounters[patient_id] )
+
+// Inpatient stays = encounters whose Synthea class is 'inpatient'
+Inpatient Stays =
+CALCULATE ( [Encounters], fact_encounters[is_inpatient] = 1 )
+
+// ---------- Length of stay (KPI 2) ------------------------------------
+// los_valid = 1 for inpatient stays with 0 <= LOS <= 30 days (plausibility cap)
+ALOS (days) =
+CALCULATE ( AVERAGE ( fact_encounters[los_days] ), fact_encounters[los_valid] = 1 )
+
+Median LOS (days) =
+CALCULATE ( MEDIAN ( fact_encounters[los_days] ), fact_encounters[los_valid] = 1 )
+
+// ---------- 30-day readmission (KPI 3) --------------------------------
+// readmit_eligible / readmit_30d are precomputed per inpatient index stay in
+// build_star_schema.py (look-ahead uses data to 2020-04-28, excludes in-stay deaths).
+Eligible Index Stays =
+CALCULATE ( SUM ( fact_encounters[readmit_eligible] ), fact_encounters[is_inpatient] = 1 )
+
+Readmissions 30d =
+CALCULATE ( SUM ( fact_encounters[readmit_30d] ), fact_encounters[is_inpatient] = 1 )
+
+Readmission Rate 30d =
+DIVIDE ( [Readmissions 30d], [Eligible Index Stays] )
+
+// KPI 3b: how concentrated are readmissions?
+Patients With Readmission =
+COUNTROWS (
+    FILTER ( VALUES ( fact_encounters[patient_id] ), [Readmissions 30d] > 0 )
+)
+
+// Share of readmissions from the 5 most-readmitted patients.
+// TOPN keeps ties, so with a tie at rank 5 this can include >5 patients.
+Top5 Patients Readmission Share =
+VAR PerPatient =
+    ADDCOLUMNS ( VALUES ( fact_encounters[patient_id] ), "@r", [Readmissions 30d] )
+VAR Top5 = TOPN ( 5, PerPatient, [@r], DESC )
+RETURN
+    DIVIDE ( SUMX ( Top5, [@r] ), [Readmissions 30d] )
+
+// ---------- Emergency use (KPI 4) -------------------------------------
+ED Visits =
+CALCULATE ( [Encounters], fact_encounters[encounter_class] = "emergency" )
+
+// Sum over years of patients with >= 1 encounter in that year
+Active Patient-Years =
+SUMX ( VALUES ( dim_date[year] ), CALCULATE ( [Active Patients] ) )
+
+ED Visits per 1,000 Patient-Years =
+DIVIDE ( [ED Visits], [Active Patient-Years] ) * 1000
+
+// ---------- Finance (KPI 5) -------------------------------------------
+// Caveat: 99.4% of encounters cost exactly $129.16 in this Synthea release.
+Avg Claim Cost =
+AVERAGE ( fact_encounters[total_claim_cost] )
+
+Avg Payer Coverage =
+AVERAGE ( fact_encounters[payer_coverage] )
+
+// Cost-weighted: total coverage / total cost (not a mean of ratios)
+Coverage Rate =
+DIVIDE ( SUM ( fact_encounters[payer_coverage] ), SUM ( fact_encounters[total_claim_cost] ) )
+
+Avg Out-of-Pocket =
+AVERAGE ( fact_encounters[patient_cost] )
+
+Uninsured Share =
+DIVIDE ( CALCULATE ( [Encounters], dim_payer[payer_type] = "Uninsured" ), [Encounters] )
+
+// ---------- Payer mix (KPI 6) -----------------------------------------
+// Share of encounters for the payer in context, relative to all selected payers
+Payer Share of Encounters =
+DIVIDE ( [Encounters], CALCULATE ( [Encounters], ALLSELECTED ( dim_payer ) ) )
+
+// ---------- Conditions (KPI 7) ----------------------------------------
+// fact_conditions is filtered through its relationship to fact_encounters
+Condition Encounters =
+DISTINCTCOUNT ( fact_conditions[encounter_id] )
+
+// ---------- Insight-stating titles (use as dynamic visual titles) ------
+Title Readmission =
+"30-day readmission: " & FORMAT ( [Readmission Rate 30d], "0.0%" ) & " - "
+    & [Patients With Readmission] & " patients account for all "
+    & [Readmissions 30d] & " readmissions"
+
+Title Payer Mix =
+VAR Lead =
+    TOPN ( 1, VALUES ( dim_payer[payer_name] ), [Encounters], DESC )
+RETURN
+    "Largest payer group: " & MAXX ( Lead, dim_payer[payer_name] ) & " ("
+        & FORMAT ( CALCULATE ( [Payer Share of Encounters], Lead ), "0.0%" ) & " of encounters)"
+
+Footer Text =
+"Synthetic data - Synthea(TM) sample, April 2020. No real patients. Not for clinical use."
