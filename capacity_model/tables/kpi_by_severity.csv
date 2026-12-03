@@ -1,0 +1,5 @@
+Severity_Level,admissions,alos,median_los,bed_days,readmit_pct,mortality_pct,wait_mean_min,wait_median_min,cost_mean_usd,cost_total_usd,case_mix_index
+Critical,4960.0,19.94,20.0,98896.0,28.67,10.0,150.9,152.0,32646.0,161925570.0,4.0
+High,20042.0,9.96,10.0,199564.0,30.21,1.91,152.3,153.0,9997.0,200363720.0,3.0
+Low,40094.0,2.0,2.0,80377.0,0.0,2.06,152.1,152.0,551.0,22110235.0,1.0
+Medium,34904.0,4.5,4.0,156896.0,0.0,2.09,152.0,151.5,3008.0,104989965.0,2.0

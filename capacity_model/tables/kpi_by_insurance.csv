@@ -1,0 +1,5 @@
+Insurance_Type,admissions,alos,median_los,bed_days,readmit_pct,mortality_pct,wait_mean_min,wait_median_min,cost_mean_usd,cost_total_usd,case_mix_index
+Employer,25025.0,5.37,3.0,134458.0,7.49,2.47,152.0,151.0,4945.0,123739708.0,1.9
+Government,25075.0,5.34,3.0,133837.0,7.27,2.33,152.1,152.0,4829.0,121096932.0,1.89
+Private,24981.0,5.32,3.0,132854.0,7.41,2.56,152.6,153.0,4841.0,120929501.0,1.89
+Self-Pay,24919.0,5.4,3.0,134584.0,7.74,2.38,151.6,152.0,4961.0,123623349.0,1.91
