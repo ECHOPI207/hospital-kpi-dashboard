@@ -1,5 +1,7 @@
 # Hospital KPI Dashboard
 
+[![CI](https://github.com/ECHOPI207/hospital-kpi-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/ECHOPI207/hospital-kpi-dashboard/actions/workflows/ci.yml)
+
 Executive, inpatient and finance KPIs over a star schema — with every KPI defined before it is charted.
 
 ## What it does
