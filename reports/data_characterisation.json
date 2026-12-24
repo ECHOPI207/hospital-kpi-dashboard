@@ -1,0 +1,41 @@
+{
+  "encounters": 29561,
+  "inpatient_stays": 1105,
+  "los_min_days": 1.0,
+  "los_median_days": 1.016,
+  "los_p75_days": 1.042,
+  "los_share_at_or_below_1_1_days": 0.8768115942028986,
+  "distinct_total_claim_cost_values": 2,
+  "top_total_claim_cost_values": {
+    "129.16": 29379,
+    "77.49": 182
+  },
+  "inpatient_patients": 173,
+  "patients_with_any_readmission": 18,
+  "readmissions_30d": 373,
+  "max_readmissions_for_one_patient": 48,
+  "capacity_layer": {
+    "departments": 10,
+    "alos_spread_days": 0.20999999999999996,
+    "readmit_pct_spread": 0.9500000000000002,
+    "case_mix_index_spread": 0.040000000000000036,
+    "case_mix_index_by_severity": {
+      "Critical": 4.0,
+      "High": 3.0,
+      "Low": 1.0,
+      "Medium": 2.0
+    },
+    "alos_by_severity_days": {
+      "Critical": 19.94,
+      "High": 9.96,
+      "Low": 2.0,
+      "Medium": 4.5
+    },
+    "readmit_pct_by_severity": {
+      "Critical": 28.67,
+      "High": 30.21,
+      "Low": 0.0,
+      "Medium": 0.0
+    }
+  }
+}
